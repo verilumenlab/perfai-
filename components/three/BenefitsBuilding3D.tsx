@@ -29,7 +29,7 @@ function Beacon({ position }: { position: [number, number, number] }) {
     }
     if (core.current) {
       (core.current.material as THREE.MeshBasicMaterial).color.setStyle(
-        k > 0.5 ? "#75E6AE" : "#23A875"
+        k > 0.5 ? "#38BDF8" : "#38BDF8"
       );
     }
   });
@@ -41,11 +41,11 @@ function Beacon({ position }: { position: [number, number, number] }) {
       </mesh>
       <mesh ref={core} position={[0, 0.66, 0]}>
         <sphereGeometry args={[0.08, 16, 16]} />
-        <meshBasicMaterial color="#75E6AE" toneMapped={false} />
+        <meshBasicMaterial color="#38BDF8" toneMapped={false} />
       </mesh>
       <mesh ref={halo} position={[0, 0.66, 0]}>
         <sphereGeometry args={[0.12, 16, 16]} />
-        <meshBasicMaterial color="#75E6AE" transparent opacity={0.4} depthWrite={false} toneMapped={false} />
+        <meshBasicMaterial color="#38BDF8" transparent opacity={0.4} depthWrite={false} toneMapped={false} />
       </mesh>
     </group>
   );
@@ -96,11 +96,11 @@ function GlassBlock({
               <>
                 <mesh position={[0, 0.045, depth / 2 + 0.105]}>
                   <boxGeometry args={[width * 0.92, 0.025, 0.01]} />
-                  <meshBasicMaterial color="#34d399" toneMapped={false} />
+                  <meshBasicMaterial color="#7dd3fc" toneMapped={false} />
                 </mesh>
                 <mesh position={[width / 2 + 0.105, 0.045, 0]}>
                   <boxGeometry args={[0.01, 0.025, depth * 0.92]} />
-                  <meshBasicMaterial color="#34d399" toneMapped={false} />
+                  <meshBasicMaterial color="#7dd3fc" toneMapped={false} />
                 </mesh>
               </>
             )}
@@ -115,7 +115,7 @@ function GlassBlock({
             <mesh position={[0, floorHeight * 0.5 + 0.045, 0]}>
               <boxGeometry args={[width, floorHeight - 0.09, depth]} />
               <meshPhysicalMaterial
-                color="#2a7f86"
+                color="#38bdf8"
                 metalness={0.6}
                 roughness={0.03}
                 clearcoat={1}
@@ -132,7 +132,7 @@ function GlassBlock({
       {mullions.map((p, i) => (
         <mesh key={i} position={p}>
           <boxGeometry args={[0.03, height, 0.03]} />
-          <meshStandardMaterial color="#20403a" metalness={0.6} roughness={0.35} />
+          <meshStandardMaterial color="#1e3a5f" metalness={0.6} roughness={0.35} />
         </mesh>
       ))}
 
@@ -168,7 +168,7 @@ function GlassBlock({
           ].map(([fx, fz], i) => (
             <mesh key={i} position={[fx * width, 0.24, fz * depth]}>
               <icosahedronGeometry args={[0.3, 0]} />
-              <meshStandardMaterial color="#4f9b56" roughness={0.8} flatShading />
+              <meshStandardMaterial color="#5b8fb8" roughness={0.8} flatShading />
             </mesh>
           ))}
         </group>
@@ -203,7 +203,7 @@ function Lamp({ position }: { position: [number, number, number] }) {
     <group position={position}>
       <mesh position={[0, 0.3, 0]}>
         <cylinderGeometry args={[0.022, 0.022, 0.6, 6]} />
-        <meshStandardMaterial color="#2b3b36" />
+        <meshStandardMaterial color="#1e2f4a" />
       </mesh>
       <mesh position={[0, 0.64, 0]}>
         <sphereGeometry args={[0.075, 12, 12]} />
@@ -226,11 +226,11 @@ function GlowRing() {
     <group position={[0, 0.03, 0]} rotation={[-Math.PI / 2, 0, 0]}>
       <mesh ref={ring}>
         <torusGeometry args={[6.6, 0.045, 8, 160]} />
-        <meshBasicMaterial color="#23A875" toneMapped={false} />
+        <meshBasicMaterial color="#38BDF8" toneMapped={false} />
       </mesh>
       <mesh ref={halo}>
         <torusGeometry args={[6.6, 0.24, 8, 160]} />
-        <meshBasicMaterial color="#75E6AE" transparent opacity={0.25} depthWrite={false} toneMapped={false} />
+        <meshBasicMaterial color="#38BDF8" transparent opacity={0.25} depthWrite={false} toneMapped={false} />
       </mesh>
     </group>
   );
@@ -274,11 +274,11 @@ function Campus({ animate }: { animate: boolean }) {
       </mesh>
       <mesh position={[-3.6, 0.012, 1.6]}>
         <cylinderGeometry args={[1.5, 1.5, 0.03, 40]} />
-        <meshStandardMaterial color="#93c793" roughness={1} />
+        <meshStandardMaterial color="#9bb8d0" roughness={1} />
       </mesh>
       <mesh position={[3.9, 0.012, 1.8]}>
         <cylinderGeometry args={[1.3, 1.3, 0.03, 40]} />
-        <meshStandardMaterial color="#93c793" roughness={1} />
+        <meshStandardMaterial color="#9bb8d0" roughness={1} />
       </mesh>
 
       <GlowRing />
@@ -359,12 +359,12 @@ export function BenefitsBuilding3D({ reduce }: { reduce: boolean | null }) {
           <ambientLight intensity={0.55} />
           <hemisphereLight args={["#ffffff", "#cfe3d8", 0.6]} />
           <directionalLight position={[10, 15, 8]} intensity={1.6} color="#fff1dc" />
-          <directionalLight position={[-9, 6, -6]} intensity={0.5} color="#75E6AE" />
+          <directionalLight position={[-9, 6, -6]} intensity={0.5} color="#38BDF8" />
 
           {/* In-scene studio environment for glass reflections (no network fetch) */}
           <Environment resolution={256} frames={1}>
             <Lightformer form="rect" intensity={2.2} color="#ffffff" position={[0, 6, -10]} scale={[16, 6, 1]} />
-            <Lightformer form="rect" intensity={1.2} color="#bff5dc" position={[-10, 3, 0]} rotation-y={Math.PI / 2} scale={[12, 4, 1]} />
+            <Lightformer form="rect" intensity={1.2} color="#bfe7fb" position={[-10, 3, 0]} rotation-y={Math.PI / 2} scale={[12, 4, 1]} />
             <Lightformer form="rect" intensity={1.4} color="#fff1dc" position={[10, 4, 4]} rotation-y={-Math.PI / 2} scale={[12, 5, 1]} />
             <Lightformer form="circle" intensity={3} color="#ffffff" position={[0, 12, 0]} rotation-x={Math.PI / 2} scale={6} />
           </Environment>

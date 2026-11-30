@@ -59,7 +59,7 @@ function FloatingChip({
     <motion.div
       title={label}
       aria-hidden
-      className="grid h-11 w-11 place-items-center rounded-xl border border-mint-accent/35 bg-bg-deep/60 text-mint-accent shadow-[0_0_26px_-6px_rgba(117,230,174,0.65)] backdrop-blur-md"
+      className="grid h-11 w-11 place-items-center rounded-xl border border-mint-accent/35 bg-bg-deep/60 text-mint-accent shadow-[0_0_26px_-6px_rgba(56,189,248,0.65)] backdrop-blur-md"
       style={{
         transformStyle: "preserve-3d",
         translateZ: 24 + index * 6,
@@ -177,10 +177,10 @@ export function Footer() {
           >
             <div className="max-w-md">
               <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-mint-accent">
-                {siteConfig.brandDisplay}
+                Let&apos;s talk
               </p>
               <h3 className="mt-2 font-heading text-xl font-extrabold leading-tight tracking-tight text-white sm:text-2xl">
-                {siteConfig.tagline}
+                Open for business partnerships.
               </h3>
             </div>
 
@@ -193,7 +193,7 @@ export function Footer() {
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 href="/#demo"
-                className="group inline-flex h-11 items-center gap-2 rounded-full bg-green-primary px-5 text-sm font-semibold text-bg-deep transition-colors duration-200 hover:bg-mint-accent"
+                className="group inline-flex h-11 items-center gap-2 rounded-full bg-green-primary px-5 text-sm font-semibold text-ink-dark transition-colors duration-200 hover:bg-mint-accent"
               >
                 Contact Us
                 <ArrowRight
@@ -215,12 +215,12 @@ export function Footer() {
 
         {/* Link grid */}
         <div className="mt-10 grid gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-4">
-            <BrandLogo variant="dark" size="sm" />
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-text-muted">
-              PerfAI is Open for business partner, We market and coordinate access
-              to our client&apos;s, Physical AI capabilities to facilitate our
-              customers
+          <div className="space-y-5 lg:col-span-5">
+            <BrandLogo variant="dark" size="md" stacked href="/" />
+            <p className="max-w-md text-sm leading-relaxed text-text-muted">
+              PerfAI is Open for business partner. We market and coordinate access
+              to our clients&apos; Physical AI capabilities to facilitate our
+              customers.
             </p>
           </div>
 
@@ -257,7 +257,7 @@ export function Footer() {
             </ul>
           </div>
 
-          <div className="md:col-span-2 lg:col-span-4">
+          <div className="md:col-span-2 lg:col-span-3">
             <ColumnTitle>Business Contact</ColumnTitle>
             <ul className="grid gap-4 sm:grid-cols-2">
               <ContactRow Icon={UserRound} label="Contact">

@@ -93,7 +93,7 @@ export function HeroSection() {
           >
             <Link
               href={hero.primary.href}
-              className="group inline-flex h-11 items-center gap-2 rounded-full bg-green-primary px-5 text-sm font-semibold text-bg-deep transition-colors duration-200 hover:bg-mint-accent sm:h-12 sm:px-6"
+              className="group inline-flex h-11 items-center gap-2 rounded-full bg-green-primary px-5 text-sm font-semibold text-ink-dark transition-colors duration-200 hover:bg-mint-accent sm:h-12 sm:px-6"
             >
               {hero.primary.label}
               <ArrowRight

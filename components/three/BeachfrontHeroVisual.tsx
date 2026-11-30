@@ -43,7 +43,7 @@ export function BeachfrontHeroVisual({
 
   return (
     <div
-      className={`absolute inset-0 overflow-hidden bg-[#071B17] ${className ?? ""}`}
+      className={`absolute inset-0 overflow-hidden bg-[#0B0614] ${className ?? ""}`}
       role="img"
       aria-label="Building management background"
     >

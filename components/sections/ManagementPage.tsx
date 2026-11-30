@@ -165,7 +165,7 @@ export function ManagementPage() {
             className="absolute inset-0"
             style={{
               background:
-                "radial-gradient(ellipse 70% 55% at 85% 20%, rgba(35,168,117,0.22), transparent 55%), radial-gradient(ellipse 50% 40% at 10% 80%, rgba(117,230,174,0.10), transparent 50%)",
+                "radial-gradient(ellipse 70% 55% at 85% 20%, rgba(56,189,248,0.22), transparent 55%), radial-gradient(ellipse 50% 40% at 10% 80%, rgba(56,189,248,0.10), transparent 50%)",
             }}
           />
           <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-bg-deep to-transparent" />
@@ -206,7 +206,7 @@ export function ManagementPage() {
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link
                 href={c.contact.primaryCta.href}
-                className="group inline-flex h-11 items-center gap-2 rounded-full bg-green-primary px-5 text-sm font-semibold text-bg-deep transition-colors duration-200 hover:bg-mint-accent sm:h-12 sm:px-6"
+                className="group inline-flex h-11 items-center gap-2 rounded-full bg-green-primary px-5 text-sm font-semibold text-ink-dark transition-colors duration-200 hover:bg-mint-accent sm:h-12 sm:px-6"
               >
                 {c.contact.primaryCta.label}
                 <ArrowRight
@@ -403,7 +403,7 @@ export function ManagementPage() {
           <FadeIn delay={0.08}>
             <Link
               href={c.contact.primaryCta.href}
-              className="group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-green-primary px-7 text-sm font-semibold text-bg-deep transition-colors duration-200 hover:bg-mint-accent"
+              className="group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-green-primary px-7 text-sm font-semibold text-ink-dark transition-colors duration-200 hover:bg-mint-accent"
             >
               {c.contact.primaryCta.label}
               <ArrowRight

@@ -37,7 +37,7 @@ const T_BURST = 8.4; // distribute starts
 const T_SETTLE = 11; // fully distributed
 
 const GREEN = [35, 168, 117] as const;
-const MINT = [117, 230, 174] as const;
+const MINT = [2, 186, 204] as const;
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 const easeInOut = (v: number) => (v < 0.5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2);
@@ -210,7 +210,7 @@ export function HeroParticleField() {
         grad.addColorStop(0, `rgba(255,255,255,${0.85 * core})`);
         grad.addColorStop(0.18, `rgba(${MINT[0]},${MINT[1]},${MINT[2]},${0.55 * core})`);
         grad.addColorStop(0.55, `rgba(${GREEN[0]},${GREEN[1]},${GREEN[2]},${0.18 * core})`);
-        grad.addColorStop(1, "rgba(35,168,117,0)");
+        grad.addColorStop(1, "rgba(56,189,248,0)");
         ctx!.fillStyle = grad;
         ctx!.beginPath();
         ctx!.arc(fx, fy, rad, 0, Math.PI * 2);

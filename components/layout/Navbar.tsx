@@ -170,7 +170,7 @@ export function Navbar() {
           <li className="ml-1.5">
             <Link
               href={DEMO.href}
-              className="inline-flex h-9 items-center rounded-full bg-green-primary px-4 text-sm font-semibold text-bg-deep transition-colors duration-200 hover:bg-mint-accent"
+              className="inline-flex h-9 items-center rounded-full bg-green-primary px-4 text-sm font-semibold text-ink-dark transition-colors duration-200 hover:bg-mint-accent"
             >
               {DEMO.label}
             </Link>
@@ -254,7 +254,7 @@ export function Navbar() {
             <Link
               href={DEMO.href}
               onClick={close}
-              className="mt-8 inline-flex h-14 items-center justify-center rounded-full bg-green-primary text-base font-semibold text-bg-deep"
+              className="mt-8 inline-flex h-14 items-center justify-center rounded-full bg-green-primary text-base font-semibold text-ink-dark"
             >
               {DEMO.label}
             </Link>

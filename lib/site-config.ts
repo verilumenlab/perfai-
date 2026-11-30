@@ -13,8 +13,10 @@ export const siteConfig = {
   tagline: "Smarter Campuses. Intelligent Buildings. Sustainable Future.",
   descriptor: "AI-Powered Intelligent Building Management for Campuses",
   logo: {
-    light: "/images/brand/perfai-logo-light.jpg",
-    dark: "/images/brand/perfai-logo-dark.jpg",
+    light: "/images/brand/perfai-lockup.jpg",
+    dark: "/images/brand/perfai-mark.png",
+    mark: "/images/brand/perfai-mark.png",
+    lockup: "/images/brand/perfai-lockup.jpg",
   },
 
   contact: {

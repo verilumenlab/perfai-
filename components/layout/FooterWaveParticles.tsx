@@ -38,8 +38,8 @@ export function FooterWaveParticles() {
     let t0 = performance.now();
 
     const COLORS = [
-      { r: 35, g: 168, b: 117 }, // green-primary
-      { r: 117, g: 230, b: 174 }, // mint-accent
+      { r: 56, g: 189, b: 248 }, // brand cyan
+      { r: 125, g: 211, b: 252 }, // light cyan
     ] as const;
 
     function seed() {
@@ -101,9 +101,9 @@ export function FooterWaveParticles() {
 
       // soft vertical wash so particles sit under content
       const wash = ctx!.createLinearGradient(0, 0, 0, h);
-      wash.addColorStop(0, "rgba(7,27,23,0)");
-      wash.addColorStop(0.45, "rgba(16,44,37,0.15)");
-      wash.addColorStop(1, "rgba(35,168,117,0.08)");
+      wash.addColorStop(0, "rgba(11,6,20,0)");
+      wash.addColorStop(0.45, "rgba(26,15,46,0.15)");
+      wash.addColorStop(1, "rgba(56,189,248,0.08)");
       ctx!.fillStyle = wash;
       ctx!.fillRect(0, 0, w, h);
 

@@ -416,7 +416,7 @@ export function DemoForm() {
             id="privacyConsent"
             aria-invalid={!!errors.privacyConsent}
             aria-describedby={errors.privacyConsent ? "privacyConsent-error" : undefined}
-            className="mt-1 h-4 w-4 rounded border-line bg-white accent-[#23A875] focus:ring-green-primary"
+            className="mt-1 h-4 w-4 rounded border-line bg-white accent-[#38BDF8] focus:ring-green-primary"
             {...register("privacyConsent")}
           />
           <span className="text-xs leading-relaxed text-ink-muted">

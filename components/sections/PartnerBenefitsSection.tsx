@@ -121,21 +121,21 @@ function Connector({
     >
       <defs>
         <linearGradient id="benefit-flow" x1="0" x2="1" y1="0" y2="0">
-          <stop offset="0" stopColor="#23A875" stopOpacity="0.15" />
-          <stop offset="0.5" stopColor="#23A875" stopOpacity="1" />
-          <stop offset="1" stopColor="#23A875" stopOpacity="0.15" />
+          <stop offset="0" stopColor="#38BDF8" stopOpacity="0.15" />
+          <stop offset="0.5" stopColor="#38BDF8" stopOpacity="1" />
+          <stop offset="1" stopColor="#38BDF8" stopOpacity="0.15" />
         </linearGradient>
         <radialGradient id="benefit-pulse">
           <stop offset="0" stopColor="#ffffff" />
-          <stop offset="0.45" stopColor="#75E6AE" />
-          <stop offset="1" stopColor="#75E6AE" stopOpacity="0" />
+          <stop offset="0.45" stopColor="#38BDF8" />
+          <stop offset="1" stopColor="#38BDF8" stopOpacity="0" />
         </radialGradient>
       </defs>
 
       <motion.path
         d={d}
         fill="none"
-        stroke="#23A875"
+        stroke="#38BDF8"
         strokeOpacity="0.28"
         strokeWidth="10"
         style={{ filter: "blur(8px)" }}
@@ -158,8 +158,8 @@ function Connector({
 
       {nodes.map(([x, y], i) => (
         <g key={i}>
-          <circle cx={x} cy={y} r="9" fill="#23A875" opacity="0.18" />
-          <circle cx={x} cy={y} r="4.5" fill="#ffffff" stroke="#23A875" strokeWidth="2" />
+          <circle cx={x} cy={y} r="9" fill="#38BDF8" opacity="0.18" />
+          <circle cx={x} cy={y} r="4.5" fill="#ffffff" stroke="#38BDF8" strokeWidth="2" />
         </g>
       ))}
 
@@ -224,10 +224,10 @@ function BenefitCard({
             onClick={onActivate}
             aria-pressed={active}
             aria-label={item.title}
-            className={`block w-full rounded-[18px] p-px text-left outline-none transition-[background,box-shadow] duration-300 focus-visible:ring-2 focus-visible:ring-mint-accent focus-visible:ring-offset-2 focus-visible:ring-offset-stone ${
+            className={`block w-full rounded-[18px] p-px text-left outline-none transition-[background,box-shadow] duration-300 focus-visible:ring-2 focus-visible:ring-green-primary focus-visible:ring-offset-2 focus-visible:ring-offset-stone ${
               active
-                ? "bg-gradient-to-br from-white via-mint-accent to-green-primary shadow-[0_0_0_4px_rgba(117,230,174,0.28),0_40px_80px_-28px_rgba(15,92,69,0.9)]"
-                : "bg-gradient-to-br from-white/70 via-mint-accent/40 to-forest/70 shadow-[0_28px_56px_-26px_rgba(15,92,69,0.65)]"
+                ? "bg-gradient-to-br from-green-primary via-mint-accent to-white shadow-[0_0_0_4px_rgba(56,189,248,0.25),0_30px_60px_-24px_rgba(14,165,233,0.55)]"
+                : "bg-gradient-to-br from-white via-mint-accent/50 to-green-primary/40 shadow-[0_22px_44px_-24px_rgba(12,20,36,0.35)]"
             }`}
             style={{ transformStyle: "preserve-3d" }}
             initial={false}
@@ -239,31 +239,27 @@ function BenefitCard({
             transition={{ type: "spring", stiffness: 180, damping: 20 }}
           >
             <span
-              className="relative flex flex-col items-center justify-center gap-2.5 overflow-hidden rounded-[17px] bg-gradient-to-br from-[#22b07b] via-[#178a61] to-[#0c4f3b] px-3.5 text-center text-white"
+              className="relative flex flex-col items-center justify-center gap-2.5 overflow-hidden rounded-[17px] border border-white/80 bg-white/90 px-3.5 text-center text-ink backdrop-blur-md"
               style={{ height: CARD_H }}
             >
               <span
                 aria-hidden
-                className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/20 to-transparent"
-              />
-              <span
-                aria-hidden
                 className={`pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full blur-2xl transition-opacity duration-300 ${
-                  active ? "bg-mint-accent/45" : "bg-mint-accent/20"
+                  active ? "bg-green-primary/30" : "bg-green-primary/10"
                 }`}
               />
-              <span className="absolute left-3.5 top-3 font-mono text-[10px] tracking-wider text-white/55">
+              <span className="absolute left-3.5 top-3 font-mono text-[10px] tracking-wider text-ink/40">
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <span className="relative grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-white/30 bg-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]">
+              <span className="relative grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-green-primary/25 bg-green-primary/10 text-green-primary shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]">
                 <Icon aria-hidden className="h-5 w-5" strokeWidth={1.75} />
               </span>
-              <span className="relative block text-balance font-heading text-[14.5px] font-bold leading-[1.25] tracking-tight">
+              <span className="relative block text-balance font-heading text-[14.5px] font-bold leading-[1.25] tracking-tight text-ink">
                 {item.title}
               </span>
               <span
                 aria-hidden
-                className={`relative h-[3px] rounded-full bg-mint-accent transition-all duration-300 ${
+                className={`relative h-[3px] rounded-full bg-green-primary transition-all duration-300 ${
                   active ? "w-14" : "w-8"
                 }`}
               />
@@ -291,7 +287,7 @@ function DetailPanel({
   return (
     <div className="relative z-30 mx-auto mt-12 max-w-3xl overflow-hidden rounded-2xl border border-white/80 bg-white/85 shadow-[0_30px_60px_-30px_rgba(12,22,18,0.45)] backdrop-blur-md">
       <div className="flex items-center gap-5 p-4 pr-5">
-        <div className="relative grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-[#22b07b] to-[#0c4f3b] text-white shadow-[0_12px_24px_-12px_rgba(15,92,69,0.8)]">
+        <div className="relative grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-[#0ea5e9] to-[#0284c7] text-white shadow-[0_12px_24px_-12px_rgba(14,165,233,0.55)]">
           <AnimatePresence mode="wait" initial={false}>
             <motion.span
               key={active}
@@ -412,7 +408,7 @@ function ArcStage({ reduce }: { reduce: boolean | null }) {
           className="pointer-events-none absolute inset-x-0 bottom-0 h-[460px]"
           style={{
             background:
-              "radial-gradient(ellipse 40% 55% at 50% 72%, rgba(255,255,255,0.95), rgba(255,255,255,0) 70%), radial-gradient(ellipse 34% 30% at 50% 88%, rgba(35,168,117,0.22), rgba(35,168,117,0) 70%)",
+              "radial-gradient(ellipse 40% 55% at 50% 72%, rgba(255,255,255,0.95), rgba(255,255,255,0) 70%), radial-gradient(ellipse 34% 30% at 50% 88%, rgba(56,189,248,0.22), rgba(56,189,248,0) 70%)",
           }}
         />
         <div
@@ -420,7 +416,7 @@ function ArcStage({ reduce }: { reduce: boolean | null }) {
           className="pointer-events-none absolute inset-x-[-10%] bottom-[-60px] h-[300px]"
           style={{
             backgroundImage:
-              "linear-gradient(rgba(15,92,69,0.10) 1px, transparent 1px), linear-gradient(90deg, rgba(15,92,69,0.10) 1px, transparent 1px)",
+              "linear-gradient(rgba(59,0,66,0.10) 1px, transparent 1px), linear-gradient(90deg, rgba(59,0,66,0.10) 1px, transparent 1px)",
             backgroundSize: "48px 48px",
             transform: "perspective(700px) rotateX(68deg)",
             transformOrigin: "center top",
@@ -489,7 +485,7 @@ export function PartnerBenefitsSection() {
   return (
     <section
       id="partner-benefits"
-      className="section-shell relative scroll-mt-24 overflow-hidden border-y border-line/70 bg-gradient-to-b from-[#eef3f0] via-stone to-[#e8eeea] text-ink"
+      className="section-shell relative scroll-mt-24 overflow-hidden border-y border-line/70 bg-gradient-to-b from-[#eef5fb] via-stone to-[#e6f0f8] text-ink"
     >
       <div
         aria-hidden
@@ -527,20 +523,19 @@ export function PartnerBenefitsSection() {
             <li key={cfg.key}>
               <FadeIn delay={(i % 2) * 0.05}>
                 <motion.article
-                  className="relative h-full overflow-hidden rounded-2xl border border-white/30 bg-gradient-to-br from-[#22b07b] via-[#178a61] to-[#0c4f3b] p-5 text-white shadow-[0_22px_44px_-22px_rgba(15,92,69,0.75)]"
+                  className="relative h-full overflow-hidden rounded-2xl border border-green-primary/20 bg-white/90 p-5 text-ink shadow-[0_22px_44px_-22px_rgba(12,20,36,0.25)] backdrop-blur-md"
                   style={{ transformStyle: "preserve-3d" }}
                   whileHover={reduce ? undefined : { y: -6, rotateX: 5, rotateY: -5 }}
                   whileTap={reduce ? undefined : { scale: 0.98 }}
                 >
-                  <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/15 to-transparent" />
-                  <span className="absolute right-4 top-4 font-mono text-[10px] tracking-wider text-white/55">
+                  <span className="absolute right-4 top-4 font-mono text-[10px] tracking-wider text-ink/35">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <div className="relative mb-3 grid h-10 w-10 place-items-center rounded-xl border border-white/30 bg-white/15">
+                  <div className="relative mb-3 grid h-10 w-10 place-items-center rounded-xl border border-green-primary/25 bg-green-primary/10 text-green-primary">
                     <Icon aria-hidden className="h-5 w-5" strokeWidth={1.75} />
                   </div>
-                  <h3 className="relative pr-8 font-heading text-base font-bold tracking-tight">{item.title}</h3>
-                  <p className="relative mt-2 text-sm leading-relaxed text-white/85">{item.text}</p>
+                  <h3 className="relative pr-8 font-heading text-base font-bold tracking-tight text-ink">{item.title}</h3>
+                  <p className="relative mt-2 text-sm leading-relaxed text-ink/65">{item.text}</p>
                 </motion.article>
               </FadeIn>
             </li>
