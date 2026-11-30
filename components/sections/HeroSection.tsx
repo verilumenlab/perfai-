@@ -42,18 +42,27 @@ export function HeroSection() {
 
       <div className="relative z-10 mx-auto flex h-full max-w-[1200px] items-center px-6 pt-16 md:pt-20">
         <div className="w-full max-w-xl md:w-[60%] md:max-w-none">
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: reduce ? 0 : 0.55, delay: reduce ? 0 : 0.05 }}
+            className="font-heading text-[clamp(2.4rem,6vw,4.5rem)] font-extrabold leading-none tracking-[-0.04em] text-white"
+          >
+            {hero.brand}
+          </motion.p>
+
           <h1
             id="hero-heading"
-            className="font-heading text-[clamp(1.55rem,4vw,3.25rem)] font-extrabold leading-[1.1] tracking-[-0.03em] text-white"
+            className="mt-4 font-heading text-[clamp(1.35rem,3.2vw,2.35rem)] font-extrabold leading-[1.12] tracking-[-0.02em] text-white"
           >
             {hero.lines.map((line, i) => (
-              <span key={line} className="block overflow-hidden whitespace-nowrap pb-[0.08em]">
+              <span key={line} className="block overflow-hidden pb-[0.06em]">
                 <motion.span
                   initial={{ y: "105%" }}
                   animate={{ y: 0 }}
                   transition={{
                     duration: reduce ? 0 : 0.75,
-                    delay: reduce ? 0 : 0.1 + i * 0.08,
+                    delay: reduce ? 0 : 0.18 + i * 0.08,
                     ease: [0.22, 1, 0.36, 1],
                   }}
                   className={[
@@ -71,7 +80,7 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: reduce ? 0 : 0.6, delay: reduce ? 0 : 0.45 }}
-            className="mt-5 max-w-[30rem] text-[15px] leading-relaxed text-white/75 sm:text-base"
+            className="mt-5 max-w-[34rem] text-[15px] leading-relaxed text-white/80 sm:text-base"
           >
             {hero.sub}
           </motion.p>

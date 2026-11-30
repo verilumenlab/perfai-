@@ -7,9 +7,9 @@ import { siteConfig } from "@/lib/site-config";
 
 export const managementPage = {
   meta: {
-    title: "MD",
+    title: "Management",
     description:
-      "Meet the leadership behind PerfAI — driving innovation and excellence in Building Management Services.",
+      "Meet the PerfAI leadership team behind AI-powered intelligent building management for campuses.",
   },
 
   quote: {

@@ -23,28 +23,31 @@ const manrope = Manrope({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.domain),
   title: {
-    default: "PerfAI | Building Management Channel Partner",
+    default: "PerfAI | AI-Powered Intelligent Building Management for Campuses",
     template: "%s | PerfAI",
   },
-  description:
-    "PerfAI is a channel partner for building management services — helping commercial facilities adopt BMS, HVAC and energy solutions that fit real operations.",
+  description: `${siteConfig.descriptor}. ${siteConfig.tagline}`,
   alternates: {
     canonical: siteConfig.domain,
   },
   openGraph: {
     type: "website",
-    locale: "en_IE",
+    locale: "en_IN",
     url: siteConfig.domain,
     siteName: "PerfAI",
-    title: "PerfAI | Building Management Channel Partner",
-    description:
-      "Channel partner for building management services: HVAC, energy monitoring, BMS integration and facility operations.",
+    title: "PerfAI | AI-Powered Intelligent Building Management for Campuses",
+    description: `${siteConfig.descriptor}. ${siteConfig.tagline}`,
   },
   twitter: {
     card: "summary_large_image",
-    title: "PerfAI | Building Management Channel Partner",
-    description:
-      "Channel partner for building management services for commercial facilities.",
+    title: "PerfAI | AI-Powered Intelligent Building Management for Campuses",
+    description: `${siteConfig.descriptor}. ${siteConfig.tagline}`,
+  },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon.png", type: "image/png", sizes: "512x512" },
+    ],
   },
 };
 
@@ -54,11 +57,11 @@ const organizationJsonLd = {
   name: "PerfAI",
   url: siteConfig.domain,
   logo: `${siteConfig.domain}${siteConfig.logo.light}`,
-  description:
-    "Channel partner for building management services for commercial buildings and facilities.",
+  description: `${siteConfig.descriptor}. ${siteConfig.tagline}`,
   knowsAbout: [
-    "Building Management Systems",
-    "HVAC Optimisation",
+    "Intelligent Building Management",
+    "Campus Building Management",
+    "Physical AI",
     "Energy Monitoring",
     "Facility Operations",
     "BMS Integration",

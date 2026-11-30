@@ -1,9 +1,10 @@
 // Home page copy for PerfAI — channel partner for building management services.
 
 export const hero = {
-  lines: ["Make Your Buildings", "Smarter. More Efficient.", "Better Managed."],
-  accentLineIndex: 2,
-  sub: "PerfAI is your channel partner for building management services — helping facilities teams select, deploy and support BMS solutions that fit real operations.",
+  brand: "PerfAI",
+  lines: ["AI-Powered Intelligent Building", "Management for Campuses"],
+  accentLineIndex: 1,
+  sub: "Smarter Campuses. Intelligent Buildings. Sustainable Future.",
   primary: { label: "Contact Us", href: "/#demo" },
   secondary: { label: "Why PerfAI", href: "/#why-perfai" },
 };
@@ -125,6 +126,13 @@ export const why = {
       text: "Dedicated business support for the customers we work with.",
     },
   ],
+};
+
+export const ourTeam = {
+  heading: "Our Team",
+  text: "PerfAI is Open for business partner, We market and coordinate access to our client's, Physical AI capabilities to facilitate our customers",
+  image: "/images/team/our-team.png",
+  imageAlt: "PerfAI team at a technology conference",
 };
 
 export const howItWorks = {

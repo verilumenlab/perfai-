@@ -10,7 +10,8 @@ export const siteConfig = {
   name: "PerfAI",
   brandDisplay: "PerfAI",
   domain: "https://perfai.in",
-  tagline: "Channel partner for building management services.",
+  tagline: "Smarter Campuses. Intelligent Buildings. Sustainable Future.",
+  descriptor: "AI-Powered Intelligent Building Management for Campuses",
   logo: {
     light: "/images/brand/perfai-logo-light.jpg",
     dark: "/images/brand/perfai-logo-dark.jpg",

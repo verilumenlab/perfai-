@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { WhyPerfAI } from "@/components/sections/WhyPerfAI";
+import { OurTeamSection } from "@/components/sections/OurTeamSection";
 import { PartnerBenefitsSection } from "@/components/sections/PartnerBenefitsSection";
 import { PartnerTiersSection } from "@/components/sections/PartnerTiersSection";
 import { HowItWorksSection } from "@/components/sections/HowItWorksSection";
@@ -8,14 +9,14 @@ import { FAQSection } from "@/components/sections/FAQSection";
 import { CTASection } from "@/components/sections/CTASection";
 
 export const metadata: Metadata = {
-  title: "PerfAI | Building Management Channel Partner",
+  title: "PerfAI | AI-Powered Intelligent Building Management for Campuses",
   description:
-    "PerfAI helps businesses adopt building management services for HVAC, energy and facility operations. Request a demonstration for your site.",
+    "AI-Powered Intelligent Building Management for Campuses. Smarter Campuses. Intelligent Buildings. Sustainable Future.",
   alternates: { canonical: "https://perfai.in/" },
   openGraph: {
-    title: "PerfAI | Building Management Channel Partner",
+    title: "PerfAI | AI-Powered Intelligent Building Management for Campuses",
     description:
-      "Channel partner for building management services — BMS, HVAC and energy for commercial facilities.",
+      "AI-Powered Intelligent Building Management for Campuses. Smarter Campuses. Intelligent Buildings. Sustainable Future.",
     url: "https://perfai.in/",
     type: "website",
   },
@@ -26,6 +27,7 @@ export default function HomePage() {
     <>
       <HeroSection />
       <WhyPerfAI />
+      <OurTeamSection />
       <PartnerBenefitsSection />
       <PartnerTiersSection />
       <HowItWorksSection />

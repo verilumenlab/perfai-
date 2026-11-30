@@ -177,10 +177,10 @@ export function Footer() {
           >
             <div className="max-w-md">
               <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-mint-accent">
-                Let&apos;s talk
+                {siteConfig.brandDisplay}
               </p>
               <h3 className="mt-2 font-heading text-xl font-extrabold leading-tight tracking-tight text-white sm:text-2xl">
-                Make your building smarter and better managed.
+                {siteConfig.tagline}
               </h3>
             </div>
 
@@ -218,9 +218,9 @@ export function Footer() {
           <div className="lg:col-span-4">
             <BrandLogo variant="dark" size="sm" />
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-text-muted">
-              PerfAI is a channel partner for building management services —
-              helping commercial buildings and facilities adopt BMS solutions that
-              fit real operations.
+              PerfAI is Open for business partner, We market and coordinate access
+              to our client&apos;s, Physical AI capabilities to facilitate our
+              customers
             </p>
           </div>
 

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BrandMark } from "@/components/brand/BrandMark";
+import { siteConfig } from "@/lib/site-config";
 
 type BrandLogoProps = {
   /** `dark` = light text for dark surfaces; `light` = dark text for light surfaces */
@@ -19,24 +20,24 @@ const SIZE = {
     wrap: "gap-2",
     icon: "h-8 w-8",
     brand: "text-[15px] leading-none tracking-tight",
-    partner: "text-[8px] leading-none tracking-[0.12em]",
-    services: "text-[6.5px] leading-none tracking-[0.14em]",
+    partner: "text-[8px] leading-none tracking-[0.08em]",
+    services: "text-[6.5px] leading-none tracking-[0.1em]",
     stack: "gap-1",
   },
   md: {
     wrap: "gap-2.5",
     icon: "h-10 w-10",
     brand: "text-lg leading-none tracking-tight",
-    partner: "text-[9px] leading-none tracking-[0.12em]",
-    services: "text-[7px] leading-none tracking-[0.14em]",
+    partner: "text-[9px] leading-none tracking-[0.08em]",
+    services: "text-[7px] leading-none tracking-[0.1em]",
     stack: "gap-1",
   },
   lg: {
     wrap: "gap-3",
     icon: "h-12 w-12",
     brand: "text-xl leading-none tracking-tight",
-    partner: "text-[10px] leading-none tracking-[0.12em]",
-    services: "text-[7.5px] leading-none tracking-[0.14em]",
+    partner: "text-[10px] leading-none tracking-[0.08em]",
+    services: "text-[7.5px] leading-none tracking-[0.1em]",
     stack: "gap-1.5",
   },
 } as const;
@@ -51,6 +52,7 @@ export function BrandLogo({
 }: BrandLogoProps) {
   const s = SIZE[size];
   const onDark = variant === "dark";
+  const brandName = siteConfig.brandDisplay.toLowerCase();
 
   const mark = (
     <span className={`inline-flex items-center ${s.wrap} ${className}`}>
@@ -61,7 +63,7 @@ export function BrandLogo({
             onDark ? "text-white" : "text-ink-dark"
           }`}
         >
-          perfai
+          {brandName}
         </span>
       ) : (
         <span className={`flex min-w-0 flex-col justify-center ${s.stack}`}>
@@ -70,21 +72,21 @@ export function BrandLogo({
               onDark ? "text-white" : "text-ink-dark"
             }`}
           >
-            perfai
+            {brandName}
           </span>
           <span
-            className={`font-heading font-bold uppercase ${s.partner} ${
+            className={`font-heading font-semibold ${s.partner} ${
               onDark ? "text-mint-accent" : "text-green-primary"
             }`}
           >
-            Channel Partner
+            {siteConfig.descriptor}
           </span>
           <span
-            className={`font-sans font-medium uppercase ${s.services} ${
+            className={`font-sans font-medium ${s.services} ${
               onDark ? "text-white/55" : "text-[#62766E]"
             }`}
           >
-            Building Management Services
+            {siteConfig.tagline}
           </span>
         </span>
       )}
@@ -96,7 +98,7 @@ export function BrandLogo({
       <span
         className="inline-flex"
         role="img"
-        aria-label="perfai — Channel Partner, Building Management Services"
+        aria-label={`${siteConfig.brandDisplay} — ${siteConfig.descriptor}`}
         data-testid={testId}
       >
         {mark}
@@ -109,7 +111,7 @@ export function BrandLogo({
       href={href}
       className="inline-flex items-center rounded-md focus-visible:outline-2 focus-visible:outline-mint-accent"
       data-testid={testId}
-      aria-label="perfai home"
+      aria-label={`${siteConfig.brandDisplay} home`}
     >
       {mark}
     </Link>
