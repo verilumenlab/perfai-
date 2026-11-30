@@ -48,6 +48,8 @@ export const metadata: Metadata = {
       { url: "/favicon.ico", sizes: "any" },
       { url: "/icon.png", type: "image/png", sizes: "512x512" },
     ],
+    apple: [{ url: "/apple-icon.png", sizes: "512x512", type: "image/png" }],
+    shortcut: ["/favicon.ico"],
   },
 };
 
@@ -56,7 +58,8 @@ const organizationJsonLd = {
   "@type": "Organization",
   name: "PerfAI",
   url: siteConfig.domain,
-  logo: `${siteConfig.domain}${siteConfig.logo.light}`,
+  logo: `${siteConfig.domain}/images/brand/perfai-mark.png`,
+  image: `${siteConfig.domain}/images/brand/perfai-mark.png`,
   description: `${siteConfig.descriptor}. ${siteConfig.tagline}`,
   knowsAbout: [
     "Intelligent Building Management",
