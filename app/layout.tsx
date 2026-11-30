@@ -71,6 +71,23 @@ const organizationJsonLd = {
   ],
 };
 
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "PerfAI",
+  url: siteConfig.domain,
+  description: `${siteConfig.descriptor}. ${siteConfig.tagline}`,
+  publisher: {
+    "@type": "Organization",
+    name: "PerfAI",
+    logo: {
+      "@type": "ImageObject",
+      url: `${siteConfig.domain}/images/brand/perfai-mark.png`,
+    },
+  },
+  inLanguage: "en",
+};
+
 export default function RootLayout({
   children,
 }: {
@@ -85,6 +102,10 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
       </head>
       <body className="min-h-screen flex flex-col bg-bg-deep text-white">

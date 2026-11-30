@@ -1,9 +1,10 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { siteConfig } from "@/lib/site-config";
 
 export const runtime = "nodejs";
-export const alt = "PerfAI — Channel Partner for Building Management Services";
+export const alt = `${siteConfig.brandDisplay} — ${siteConfig.descriptor}`;
 export const size = {
   width: 1200,
   height: 630,
@@ -12,9 +13,9 @@ export const contentType = "image/png";
 
 export default async function Image() {
   const logoBytes = await readFile(
-    join(process.cwd(), "public/images/brand/perfai-logo-light.jpg")
+    join(process.cwd(), "public/images/brand/perfai-mark.png")
   );
-  const logoSrc = `data:image/jpeg;base64,${logoBytes.toString("base64")}`;
+  const logoSrc = `data:image/png;base64,${logoBytes.toString("base64")}`;
 
   return new ImageResponse(
     (
@@ -26,8 +27,8 @@ export default async function Image() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "56px 72px",
-          backgroundColor: "#F1FAF6",
-          color: "#0C1612",
+          backgroundColor: "#070B16",
+          color: "#FFFFFF",
           fontFamily: "sans-serif",
           position: "relative",
         }}
@@ -36,74 +37,71 @@ export default async function Image() {
           style={{
             display: "flex",
             alignItems: "center",
-            justifyContent: "space-between",
+            gap: "20px",
           }}
         >
           <img
             src={logoSrc}
             alt="perfai"
-            width={360}
-            height={90}
-            style={{ objectFit: "contain", objectPosition: "left center" }}
+            width={96}
+            height={96}
+            style={{ objectFit: "contain", borderRadius: "18px" }}
           />
+          <div
+            style={{
+              display: "flex",
+              fontSize: "42px",
+              fontWeight: 800,
+              letterSpacing: "-1px",
+            }}
+          >
+            perfai
+          </div>
         </div>
 
         <div
           style={{
             display: "flex",
             flexDirection: "column",
-            gap: "16px",
-            maxWidth: "900px",
+            gap: "18px",
+            maxWidth: "980px",
           }}
         >
           <div
             style={{
               display: "flex",
-              flexWrap: "wrap",
-              fontSize: "46px",
+              fontSize: "44px",
               fontWeight: 800,
               lineHeight: 1.15,
-              color: "#14251F",
               letterSpacing: "-0.5px",
+              color: "#FFFFFF",
             }}
           >
-            <span>
-              Make Your Buildings Smarter. More Efficient. Better Managed.
-            </span>
+            {siteConfig.descriptor}
           </div>
           <div
             style={{
               display: "flex",
-              fontSize: "20px",
-              color: "#62766E",
-              lineHeight: 1.5,
+              fontSize: "24px",
+              color: "#7DD3FC",
+              lineHeight: 1.4,
             }}
           >
-            <span>
-              Channel partner for building management services: HVAC, energy
-              monitoring, BMS integration and facility operations.
-            </span>
+            {siteConfig.tagline}
           </div>
         </div>
 
         <div
           style={{
             display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            borderTop: "1px solid rgba(12, 22, 18, 0.1)",
-            paddingTop: "24px",
-            fontSize: "16px",
-            color: "#62766E",
+            fontSize: "18px",
+            color: "#9DB0C7",
           }}
         >
-          <span>https://perfai.in</span>
-          <span>Commercial Buildings · Facilities · BMS</span>
+          perfai.in
         </div>
       </div>
     ),
-    {
-      ...size,
-    }
+    { ...size }
   );
 }
