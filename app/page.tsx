@@ -5,6 +5,7 @@ import { OurTeamSection } from "@/components/sections/OurTeamSection";
 import { PartnerBenefitsSection } from "@/components/sections/PartnerBenefitsSection";
 import { PartnerTiersSection } from "@/components/sections/PartnerTiersSection";
 import { HowItWorksSection } from "@/components/sections/HowItWorksSection";
+import { DeckSection } from "@/components/sections/DeckSection";
 import { FAQSection } from "@/components/sections/FAQSection";
 import { CTASection } from "@/components/sections/CTASection";
 
@@ -31,6 +32,7 @@ export default function HomePage() {
       <PartnerBenefitsSection />
       <PartnerTiersSection />
       <HowItWorksSection />
+      <DeckSection />
       <FAQSection />
       <CTASection />
     </>
