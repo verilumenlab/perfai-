@@ -1,6 +1,5 @@
 /**
- * MD leadership page content.
- * Personal identity fields marked as placeholders until confirmed.
+ * Managing Director leadership page content.
  */
 
 import { siteConfig } from "@/lib/site-config";
@@ -9,7 +8,7 @@ export const managementPage = {
   meta: {
     title: "Management",
     description:
-      "Meet the PerfAI leadership team behind AI-powered intelligent building management for campuses.",
+      "Meet the PerfAI leadership team — a channel partner helping building operators adopt the right building management services.",
   },
 
   quote: {
@@ -19,13 +18,13 @@ export const managementPage = {
 
   profile: {
     fullName: siteConfig.contact.name,
-    designation: "MD",
+    designation: "Managing Director",
     /** Professional portrait served from public/images/team/ */
     photo: "/images/team/manager.jpg",
     photoReady: true,
-    photoAlt: "Professional portrait — MD, PerfAI",
+    photoAlt: `${siteConfig.contact.name}, Managing Director of PerfAI`,
     introduction:
-      "As MD, leading PerfAI with a focus on customer engagement, disciplined delivery and long-term partnerships in Building Management Services.",
+      "As Managing Director, leading PerfAI with a focus on customer engagement, disciplined delivery and long-term partnerships in Building Management Services.",
   },
 
   company: {
@@ -63,7 +62,7 @@ export const managementPage = {
     eyebrow: "About the Person",
     heading: "Role and responsibilities",
     intro:
-      "The MD steers how PerfAI engages customers, scopes opportunities and coordinates delivery with technical partners.",
+      "The Managing Director steers how PerfAI engages customers, scopes opportunities and coordinates delivery with technical partners.",
     responsibilities: [
       {
         title: "Customer engagement",
@@ -91,7 +90,7 @@ export const managementPage = {
   contact: {
     eyebrow: "Connect",
     heading: "Contact & professional links",
-    text: "Reach the MD’s office for partnership discussions, facility briefings or commercial enquiries.",
+    text: "Reach the Managing Director’s office for partnership discussions, facility briefings or commercial enquiries.",
     email: siteConfig.contact.salesEmail,
     /** TODO(leadership): Add official LinkedIn profile URL */
     linkedIn: {

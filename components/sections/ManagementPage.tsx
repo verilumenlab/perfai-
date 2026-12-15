@@ -103,7 +103,7 @@ function TiltPortrait() {
           style={{ transform: "translateZ(80px)" }}
         >
           <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-mint-accent/70" />
+            <span className="absolute inline-flex h-full w-full motion-safe:animate-ping rounded-full bg-mint-accent/70" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-mint-accent" />
           </span>
           <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/85">
@@ -135,6 +135,7 @@ function Eyebrow({
 }
 
 export function ManagementPage() {
+  const reduce = useStableReducedMotion();
   return (
     <div className="bg-bg-deep text-white">
       {/* 1. Profile / Hero */}
@@ -147,7 +148,7 @@ export function ManagementPage() {
           <motion.div
             className="absolute inset-0"
             initial={false}
-            animate={{ scale: [1.04, 1.12, 1.04] }}
+            animate={reduce ? { scale: 1.04 } : { scale: [1.04, 1.12, 1.04] }}
             transition={{ duration: 28, repeat: Infinity, ease: "easeInOut" }}
           >
             <Image
@@ -194,14 +195,14 @@ export function ManagementPage() {
               {c.profile.introduction}
             </p>
 
-            <blockquote className="mt-8 max-w-xl border-l-2 border-green-primary/70 pl-5">
+            <div className="mt-8 max-w-xl border-l-2 border-green-primary/70 pl-5">
               <p className="font-heading text-lg font-bold tracking-tight text-white sm:text-xl">
                 {c.quote.title}
               </p>
               <p className="mt-2 text-[15px] leading-relaxed text-white/70">
                 {c.quote.text}
               </p>
-            </blockquote>
+            </div>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link
@@ -391,12 +392,7 @@ export function ManagementPage() {
                   <ExternalLink aria-hidden size={16} />
                   {c.contact.linkedIn.label}
                 </a>
-              ) : (
-                <div className="inline-flex items-center gap-2 rounded-xl border border-dashed border-white/15 bg-bg-surface/30 px-4 py-3 text-sm text-white/45">
-                  <ExternalLink aria-hidden size={16} />
-                  LinkedIn profile (to be confirmed)
-                </div>
-              )}
+              ) : null}
             </div>
           </FadeIn>
 

@@ -35,7 +35,7 @@ export function FooterWaveParticles() {
     let w = 0;
     let h = 0;
     let dpr = 1;
-    let t0 = performance.now();
+    const t0 = performance.now();
 
     const COLORS = [
       { r: 56, g: 189, b: 248 }, // brand cyan
